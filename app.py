@@ -15,11 +15,35 @@ if __name__ == "__main__":
 
 from flask import Flask, render_template
 
+from config import Config
+from database.db import db
+
+# Create Flask application
 app = Flask(__name__)
+
+# Load configuration
+app.config.from_object(Config)
+
+# Initialize SQLAlchemy
+db.init_app(app)
+
+
+# -------------------------------
+# Routes
+# -------------------------------
 
 @app.route("/")
 def home():
     return render_template("index.html")
 
+
+# -------------------------------
+# Run Application
+# -------------------------------
+
 if __name__ == "__main__":
+
+    with app.app_context(): #creates an application context, which is necessary for certain operations that require access to the current application instance.
+        db.create_all()# checks if the database tables defined in your SQLAlchemy models exist, and if they don't, it creates them. This is useful for setting up the initial database schema.
+
     app.run(debug=True)
