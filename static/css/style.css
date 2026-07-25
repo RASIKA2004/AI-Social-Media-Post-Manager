@@ -1,0 +1,118 @@
+body{
+    background:#F8FAFC;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.navbar-brand{
+    color:#4F46E5 !important;
+}
+
+.text-primary{
+    color:#4F46E5 !important;
+}
+
+.btn-primary{
+    background:#4F46E5;
+    border:none;
+}
+
+.btn-primary:hover{
+    background:#4338CA;
+}
+
+.nav-link{
+    font-weight:500;
+}
+
+.nav-link:hover{
+    color:#4F46E5;
+}
+
+section{
+    min-height:80vh;
+}
+.hero-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+    transition:.3s;
+}
+
+.hero-card:hover{
+
+    transform:translateY(-8px);
+}
+/* ================= FEATURES ================= */
+
+.feature-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+    height:100%;
+}
+
+.feature-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 20px 40px rgba(79,70,229,.15);
+}
+
+.feature-icon{
+
+    font-size:55px;
+
+    margin-bottom:20px;
+}
+
+.feature-card h4{
+
+    font-weight:700;
+
+    margin-bottom:15px;
+}
+
+.feature-card p{
+
+    color:#6B7280;
+}
+.hero-card p{
+    font-size:20px;
+    margin-bottom:18px;
+}
+.hero-card h3{
+    font-weight:700;
+    color:#4F46E5;
+}
+.hero-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+
+}
+
+.hero-card input,
+.hero-card select{
+
+    border-radius:10px;
+
+}
+
+.hero-card button{
+
+    border-radius:10px;
+
+}
