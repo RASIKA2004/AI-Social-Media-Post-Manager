@@ -1,22 +1,13 @@
-"""from flask import Flask, render_template
-
-# Create the Flask application
-app = Flask(__name__) #main application handle all requests and responses
-
-# Home Route
-@app.route("/") #when someone visits url , run the function home
-def home():
-      return render_template("index.html") #return this message when someone visits the home page
-# Run the application
-if __name__ == "__main__":
-    app.run(debug=True) 
-    #Automatically reload when you save changes.
-    #Show detailed error messages if something goes wrong."""
-
+ 
 from flask import Flask, render_template
+from flask_login import LoginManager
+from flask_wtf.csrf import CSRFProtect
 
 from config import Config
 from database.db import db
+from models.user import User
+from routes.auth import auth_bp
+
 
 # Create Flask application
 app = Flask(__name__)
@@ -24,26 +15,42 @@ app = Flask(__name__)
 # Load configuration
 app.config.from_object(Config)
 
-# Initialize SQLAlchemy
+# Enable CSRF protection
+csrf = CSRFProtect(app)
+
+# Initialize database
 db.init_app(app)
 
+# Configure login sessions
+login_manager = LoginManager()
+login_manager.init_app(app)
+login_manager.login_view = "auth.login"
 
-# -------------------------------
-# Routes
-# -------------------------------
 
+# Load logged-in user from database
+@login_manager.user_loader
+def load_user(user_id):
+    try:
+        return db.session.get(User, int(user_id))
+    except (ValueError, TypeError):
+        return None
+
+
+# Register authentication routes
+app.register_blueprint(auth_bp)
+
+
+# Home page
 @app.route("/")
 def home():
     return render_template("index.html")
 
 
-# -------------------------------
-# Run Application
-# -------------------------------
-
+# Create database tables if needed
 if __name__ == "__main__":
-
-    with app.app_context(): #creates an application context, which is necessary for certain operations that require access to the current application instance.
-        db.create_all()# checks if the database tables defined in your SQLAlchemy models exist, and if they don't, it creates them. This is useful for setting up the initial database schema.
+    with app.app_context():
+        db.create_all()
+        print("Database tables are ready!")
 
     app.run(debug=True)
+ 
